@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<head>
+  <title>The Killer Isn't...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+
+<body>
+  <!--WARNING-->
+  <div class="columnmain centermain centercross" id="flashwarning">
+    <h2 style="font-size: 45px; margin: 0; letter-spacing: 10px; color: red;">WARNING: FLASHING LIGHTS</h2>
+    <p style="font-size: 20px; color: white;">This game contains flashing lights. Proceed with caution.</p>
+    <button style="font-size: 25px; height: 50px; width: 200px;" id="continuebutton" type="button">I Understand</button>
+  </div>
+  <!--DARKNESS (MODIFIER 2)-->
+  <div hidden id="darkness"></div>
+  <!--INVISIBLE INK (MODIFIER 4)-->
+  <div hidden id="blacklight"></div>
+  <!--TIMER MODIFIER-->
+  <div hidden id="timer-display">Timer: 1:00.00</div>
+  <!--MULTITASKING MODIFIER-->
+  <div hidden id="math-challenge" class="multitasking-challenge">
+    <p id="math-question"></p>
+    <button type="button" class="math-option" data-option="0"></button>
+    <button type="button" class="math-option" data-option="1"></button>
+    <button type="button" class="math-option" data-option="2"></button>
+    <p class="challenge-time" id="math-time"></p>
+  </div>
+  <div hidden id="directions-challenge" class="multitasking-challenge">
+    <p id="directions-prompt"></p>
+    <p id="directions-progress"></p>
+    <p class="challenge-time" id="directions-time"></p>
+  </div>
+  <!--THEMODIFIER OVERLAY-->
+  <div hidden id="themodifier-overlay"></div>
+  <!--CHASE MODIFIER-->
+  <img hidden id="chaseknife" src="images/knife.png" />
+  <!--OVERSTIMULATION MODIFIER-->
+  <div id="overstimulation-ads"></div>
+  <!--MULTIPLE KILLERS MODIFIER=-->
+  <div hidden id="multiple-killer-sign" class="multiple-killer-sign"></div>
+
+  <p style="margin: 50px;"></p>
+  <h1 class="centertext">Welcome to...</h1>
+  <h1 class="centertext">"The Killer Isn't... (The Game)"!</h1>
+  <hr class="hrtype1" />
+  <p style="width: 600px; margin: auto;" class="centertext">A game where you, being the detective,
+    have to find the murderer from a list of suspects and some rules
+    that can help you eliminate all of the innocent people from the list.
+  </p>
+  <p style="width: 600px; margin: 25px auto;" class="centertext">
+    Below is the navigation bar. Use it to quickly travel to parts of the game!
+  </p>
+  <nav class="navbar centermain">
+    <a href="#howtoplay">How to Play</a>
+    <a href="#playthegame">Play the Game!</a>
+  </nav>
+  <h1 class="centertext">Last Game Results</h1>
+  <p class="centertext">I'm too lazy to make a separate screen for this, so I'm adding this here.</p>
+  <div style="background-color: white; margin: auto; padding: 10px; width: 700px;">
+    <h2 id="gameresultsoutcome">GAME NOT STARTED YET</h2>
+    <p id="gameresultsreason">Nothing to see here...</p>
+    <h2>Game Setup</h2>
+    <p id="gameresultsrows">Rows: N/A</p>
+    <p id="gameresultscolumns">Columns: N/A</p>
+    <p id="gameresultsmodifiers">Modifiers Used: N/A</p>
+    <h2>Performance</h2>
+    <p id="gameresultstime">Time: N/A</p>
+    <p id="gameresultslives">Lives Remaining: N/A</p>
+    <p id="gameresultshealth">Health Remaining: N/A</p>
+  </div>
+  <h1 class="centertext" id="howtoplay">How to Play</h1>
+  <p style="width: 600px; margin: auto;" class="centertext">
+    The first things you'll see after starting the game are a suspect list,
+    a list of rules, and some stats of your current run.
+  </p>
+  <img style="width: 500px; display: block; margin: 5px auto;" src="images/howtoplay1.png" />
+  <p style="width: 600px; margin: auto;" class="centertext">
+    The goal of the game is simple: you have to identify the killer. Only the killer follows
+    all of the rules in the list. Use the rules to eliminate suspects and figure out the killer.
+    If you figure out the killer, you win the game.
+    If you make a mistake, such as accusing the wrong person as the killer, you get a punishment.
+    This can be losing some health or a life. Losing all of your health gets rid of a life.
+    If you lose all of your lives, it is game over.
+  </p>
+  <p style="width: 600px; margin: 25px auto;" class="centertext">
+    However, the game isn't as simple as that. Here are some basic controls you should know about:
+  </p>
+  <ul style="margin: auto; width: 600px;">
+    <li>
+      <b>Left Click</b> on the names to eliminate them as a suspect. This puts a red strikethrough the name.
+      <b>Left Click</b> again to get rid of the red strikethrough.
+    </li>
+    <li>
+      <b>Right Click</b> on a name to guess them as the killer.
+    </li>
+    <li>
+      The list of rules is draggable. <b>Hold Left Click and drag</b> to move it around.
+    </li>
+    <li>
+      If the suspect list is big enough, you may use <b>WASD</b> to move quickly through the suspect list.
+    </li>
+  </ul>
+  <p style="width: 600px; margin: 25px auto;" class="centertext">
+    And here are other important things you should know about:
+  </p>
+  <ul style="margin: auto; width: 600px;">
+    <li>
+      The only vowels are a, e, i, o, and u. The letter y doesn't count as a vowel.
+    </li>
+    <li>
+      Unless stated otherwise, there is only one killer. There may be copies of the killer's name
+      in the suspect list, but, unless stated otherwise, there is only one unique name assigned to
+      be the killer.
+    </li>
+  </ul>
+  <p style="width: 600px; margin: 25px auto;" class="centertext">
+    There are some other important things, but this is all you need to know for the
+    base game. If you want to dive deeper, the game will give you the
+    necessary information. That's all. Thank you and have fun!
+  </p>
+  <img style="width: 500px; display: block; margin: 5px auto;" src="images/howtoplay2.png" />
+  <h1 class="centertext" id="playthegame">Play the Game!</h1>
+  <p style="width: 600px; margin: 25px auto;" class="centertext">
+    First, modify what your game will look like!
+  </p>
+  <form class="columnmain centercross" id="gameform">
+    <div>
+      <label for="gameformrows">Rows:</label>
+      <input id="gameformrows" type="number" required>
+    </div>
+    <div>
+      <label for="gameformcolumns">Columns:</label>
+      <input id="gameformcolumns" type="number" required>
+    </div>
+    <p style="margin: 5px auto;"></p>
+    <div>
+      <label for="gameformrules">Rules:</label>
+      <input id="gameformrules" type="number" required>
+    </div>
+    <p style="margin: 5px auto;"></p>
+    <button id="startgame" style="margin: auto;" type="submit">Start Game</button>
+    <p class="centertext" id="gameformerrormessage" style="margin: 5px auto; width: 600px;"></p>
+  </form>
+  <h2 class="centertext">MODIFIERS</h2>
+  <p style="width: 600px; margin: 0px auto 25px;" class="centertext">
+    If you want something else other than
+    the base gameplay, here's the thing for you! Modifiers can
+    change your gameplay in a lot of ways. One modifer can make it dark;
+    one modifier can make the names shuffle around; there are a lot of things
+    to choose from that can make the game much more difficult and/or interesting.
+    Good luck.
+  </p>
+  <!--MODIFIER 1-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">One Life</p>
+
+    <p class="lobbymodifierdescription">
+      Self-explanatory.
+      <br />
+      The game doesn't start with 3 lives now.
+      <br />
+      It starts with 1 life only.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="One Life">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 2-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">BIG</p>
+
+    <p class="lobbymodifierdescription">
+      The cell's width is doubled. The text size is also doubled.
+      <br />
+      Have fun navigating the suspect list!
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="BIG">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 3-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Dark</p>
+
+    <p class="lobbymodifierdescription">
+      The whole screen is covered in darkness...
+      <br />
+      <br />
+      But you'll be given a flashlight to pierce through it!
+      <br />
+      The flashlight is passive, so you don't have to worry about the controls.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Dark">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 4-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Invisible Ink</p>
+
+    <p class="lobbymodifierdescription">
+      Some names were written with invisible ink...
+      <br />
+      <br />
+      So you were given a blacklight to reveal the hidden ink.
+      <br />
+      Controls: Press E to toggle on or off your blacklight.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Invisible Ink">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 5-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Shuffle!</p>
+
+    <p class="lobbymodifierdescription">
+      There's something wrong with the suspect list...
+      <br />
+      <br />
+      Every couple of seconds, two names will be connected. The two cells'
+      borders will immediately turn red. After a few seconds,
+      the two names will be swapped.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Shuffle!">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 6-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Overstimulation!</p>
+
+    <p class="lobbymodifierdescription">
+      Ads will randomly appear, and sounds will randomly play.
+      <br />
+      Controls: Press Space to get rid of one ad AND the looping audio.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Overstimulation!">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 7-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Multiple Killers</p>
+
+    <p class="lobbymodifierdescription">
+      Self-explanatory.
+      <br />
+      Instead of having to find one killer, there is a chance you'll have to find
+      two or more killers. The game will automatically end if you find all of the killers.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Multiple Killers">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 8-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Accurate Elimination</p>
+
+    <p style="font-size: 10.5px;" class="lobbymodifierdescription">
+      You must cross out all of the innocent suspects before accusing someone as the killer
+      (Punishment: Life Loss)
+      <br />
+      Moreover, crossing the killer's name isn't allowed. (Punishment: Immediate
+      Game Over)
+      <br />
+      <br />
+      <br />
+      If the modifier "Multiple Killers" is enabled, then you have to cross out a specific number of
+      innocent suspects before you can accuse ONE killer. You may see this number at the bottom of your
+      screen. You still aren't allowed to cross a killer's name.
+      <br />
+      Failing to follow these will result in losing a life instead.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Accurate Elimination">
+      Disabled
+    </button>
+    <!--MODIFIER 9-->
+  </div>
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Timer</p>
+
+    <p class="lobbymodifierdescription">
+      A timer appears... Don't let it go off! You'll lose a life if that happens.
+      <br />
+      <br />
+      Crossing out a suspect's name and correctly accusing a killer will give you extra time.
+      Removing the cross off a suspect's name will penalize you with a time loss.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Timer">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 10-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Chase</p>
+
+    <p class="lobbymodifierdescription">
+      An image of a knife will be constantly chasing your cursor.
+      <br />
+      Touching this image will drain your health; this will eventually
+      lead to a life loss.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Chase">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 11-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Memorization</p>
+
+    <p class="lobbymodifierdescription">
+      The list of rules will disappear after (10xNumberOfRules) seconds.
+      <br />
+      Hope you can memorize well...
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Memorization">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 12-->
+  <div class="lobbymodifier">
+    <p class="lobbymodifiertitle">Multitasking</p>
+
+    <p class="lobbymodifierdescription">
+      Every once in a while, a minigame will appear in the top-left of your screen.
+      <br />
+      <br />
+      Complete the minigame before the time-limit... Failing to do so will result in
+      a life loss.
+      <br />
+      Controls: Press 1, 2, or 3 to pick the first, second, or third option respectively.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="Multitasking">
+      Disabled
+    </button>
+  </div>
+  <!--MODIFIER 13-->
+  <div style="border-image: linear-gradient(90deg,
+  #ff000000,
+  #ff7f002b,
+  #ffff0055,
+  #00ff0080,
+  #0000ffaa,
+  #4b0082d4,
+  #9400d3ff) 1;" class="lobbymodifier">
+    <p style="color: rgb(147, 63, 249);" class="lobbymodifiertitle">THEMODIFIER</p>
+
+    <p style="font-size: 13px;" class="lobbymodifierdescription">
+      Face the mastermind behind all of the murders...
+      <br />
+      <br />
+      The effects of ALL other modifiers are activated; some of them may even be buffed.
+      <br />
+      Punishments for some modifiers may be altered, and there may even be
+      new things you have never seen before.
+      <br />
+      <br />
+      Why would you do this? Are you this willing to suffer?
+      <br />
+      Will not do anything unless all other modifiers are activated.
+    </p>
+
+    <button type="button" class="lobbymodifierbutton" data-enabled="false" data-modifiername="THEMODIFIER">
+      Disabled
+    </button>
+  </div>
+
+  <!--
+ const modifiersOn = {
+ "One Life": false,
+ "BIG": false,
+ "Dark": false,
+ "Invisible Ink": false,
+ "Shuffle!": false,
+ "Overstimulation!": false,
+ "Multiple Killers": false,
+ "Accurate Elimination": false,
+ "Timer": false,
+ "Chase": false,
+ "Memorization": false,
+ "Multitasking": false,
+ "THEMODIFIER": false,
+}-->
+
+  <div hidden id="game">
+    <div class="casefilepaper">
+      <div id="rules-div">
+        <h1>RULES:</h1>
+        <ul id="rules">
+        </ul>
+      </div>
+      <div hidden id="stats">
+        <p style="font-size: 25px; margin: 0px;" id="lives">Lives: 3</p>
+        <p style="font-size: 25px; margin: 0px;" id="health">Health: 100</p>
+        <p style="margin: 0px;" id="time">Time: 0:00.00</p>
+      </div>
+      <h1 class="centertext">SUSPECT LIST:</h1>
+      <div class="table-scroll" role="region" tabindex="0">
+        <table id="game-table">
+        </table>
+      </div>
+      <p>Left click to eliminate names; right click a name to guess them as the killer.</p>
+      <p id="guess-result"></p>
+    </div>
+  </div>
+
+</body>
